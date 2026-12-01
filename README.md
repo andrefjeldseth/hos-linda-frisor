@@ -1,40 +1,20 @@
 # Hos Linda Frisør
 
-Komplett statisk hjemmeside for Hos Linda Frisør i Arendal.
+Statisk hjemmeside for Hos Linda Frisør i Barbu, Arendal. Bygget med skillen `design-taste-frontend` som en kort side uten bilder. `index.html` bruker filene i `assets/`.
 
 ## Før publisering
 
-Bytt ut disse plassholderne:
+- **Timma:** alle «Bestill time»-knapper peker til `https://timma.no/`. Søk etter den og bytt med Lindas egen bookinglenke.
+- **Bilder:** siden har ingen bilder fordi Linda ikke har levert egne. Skillen bruker ikke stockfoto av andre salonger. Med åtte bilder eller flere kan siden bli en lengre side med hero-bilde. Ønsket liste: salongen utenfra og fra døren, stolen og speilet, hender i arbeid, ett detaljbilde. Ta dem med 1x-linse og vindu som lys.
+- **Priser:** ingen priser står på siden. Legg dem inn som `rows__value` på hver tjeneste når Linda har bestemt dem.
+- **Telefon:** ingen telefon står på siden. Legg inn nummeret og en «Ring»-knapp når Linda vil ha den.
+- **Åpningstid:** står som «Etter avtale».
+- **Domene:** fjern kommentaren rundt `canonical` i `index.html` og oppdater `sitemap.xml` og `robots.txt` med riktig domene.
 
-- Timma-lenker: søk etter `https://timma.no/` og erstatt med Lindas faktiske bookinglenke.
-- Telefonnummer: søk etter `+4700000000` og `+47 00 00 00 00`.
-- Priser: erstatt `xxx kr` med faktiske priser.
-- Domene: bytt `https://hoslindafrisor.no/` i `index.html` når riktig domene er valgt.
-- Bilder: bruk helst ekte bilder av Linda, salongen, inngangspartiet og arbeidet.
+## Kontroll
+
+Fra denne mappen: `node <skill>/scripts/gate.mjs index.html`. Siste kjøring ga `GATE: PASS`.
 
 ## Publisering på Vercel
 
-1. Opprett et nytt GitHub-repo.
-2. Last opp `index.html`, `styles.css`, `script.js` og `README.md`.
-3. Gå til Vercel og velg `New Project`.
-4. Importer GitHub-repoet.
-5. Bruk standardinnstillinger. Dette er en statisk side og trenger ikke build command.
-
-## Timma
-
-Den enkleste løsningen er å la alle bookingknapper gå til Lindas Timma-side.
-Hvis Timma gir dere en embed-kode, kan den legges inn i bookingseksjonen i `index.html`.
-
-Eksempel:
-
-```html
-<iframe
-  src="LINDAS_TIMMA_EMBED_URL"
-  title="Bestill time hos Linda Frisør"
-  width="100%"
-  height="780"
-  style="border: 0;"
-></iframe>
-```
-
-Test alltid embed på mobil. Hvis den ikke fungerer godt, bruk vanlig knapp til Timma.
+Statisk side uten build command. Importer repoet i Vercel og bruk standardinnstillinger.
